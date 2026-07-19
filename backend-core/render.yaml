@@ -1,0 +1,50 @@
+# Render Blueprint for the MAIN backend (backend-core, Express + Bun).
+# In the Render dashboard set this service's Root Directory to `backend-core`,
+# or point a Blueprint at this file. Deployed as Docker (Bun has no native runtime).
+services:
+  - type: web
+    name: orchestrix-core
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    plan: free
+    envVars:
+      - key: NODE_ENV
+        value: production
+      # AI
+      - key: AI_PROVIDER
+        value: groq
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: OPENAI_KEY # note: code reads OPENAI_KEY, not OPENAI_API_KEY
+        sync: false
+      # Data
+      - key: MONGODB_URI
+        sync: false
+      # Auth
+      - key: JWT_SECRET
+        sync: false
+      # Email (SMTP)
+      - key: SMTP_HOST
+        value: smtp.gmail.com
+      - key: SMTP_PORT
+        value: "587"
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+      - key: FROM_EMAIL
+        sync: false
+      # CORS / URLs
+      - key: FRONTEND_URL
+        sync: false
+      - key: PUBLIC_URL # this service's own https URL (for generated MCP links)
+        sync: false
+      # Archestra (optional)
+      - key: ARCHESTRA_ENDPOINT
+        sync: false
+      - key: ARCHESTRA_API_KEY
+        sync: false
